@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아빠 산타</title>
+<meta name="description" content="크리스마스 기념으로 만든 게임. 가족 몰래 선물을 놓고 나오세요!">
+<meta name="theme-color" content="#1b1250">
+<meta property="og:title" content="아빠 산타">
+<meta property="og:description" content="크리스마스 기념으로 만든 게임. 가족 몰래 선물을 놓고 나오세요!">
+<meta property="og:image" content="https://hururuk-games.github.io/dad-santa/img/og.jpg">
+<link rel="icon" href="img/bell.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Gothic+A1:wght@600;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<main id="app">
+  <canvas id="cv" aria-label="트리인 척하는 아빠 산타와 손전등을 비추는 할머니"></canvas>
+
+  <section id="title">
+    <h1><img src="img/logo.webp" alt="아빠 산타"></h1>
+    <div class="go-in"><p><b>움직이면 들킨다</b>소리로 온 가족을 따돌리고 선물을 놓고 나와요</p>
+    <button id="start" class="pill" type="button">몰래 들어가기</button></div>
+  </section>
+
+  <section id="years">
+    <h2>몇 살 크리스마스로 갈까?</h2>
+    <ol id="list"></ol>
+  </section>
+
+  <section id="play">
+    <header><button id="back" class="mini" type="button" aria-label="판 고르기로"></button><div><b id="age"></b><span id="name"></span></div><span><button id="undo" class="mini" type="button" aria-label="4초 되감기"></button><button id="redo" class="mini" type="button" aria-label="이 판 처음부터"></button></span></header>
+    <footer>
+      <button class="go" data-d="-1" type="button" aria-label="왼쪽으로 살금살금"></button>
+      <div id="mid"><button id="bell" type="button" aria-label="방울 던지기. 집 안으로 끌어다 놓거나, 누르고 좌우로 겨눈 뒤 한 번 더 누르기"><img src="img/bell.webp" alt=""><span id="left" aria-hidden="true"></span></button><button id="jump" type="button" aria-label="보는 쪽으로 폴짝 뛰기"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M5 29C8 5 29 3 34 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M25 18l10 11 7-13z" fill="#fff"/><rect x="14" y="27" width="12" height="9" rx="2.5" fill="#ffd84a"/></svg></button></div>
+      <button class="go" data-d="1" type="button" aria-label="오른쪽으로 살금살금"></button>
+    </footer>
+    <svg id="hand" viewBox="0 0 80 104" aria-hidden="true"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#c9bdf5"/></linearGradient><linearGradient id="hc" x1="0" x2="1"><stop stop-color="#ff7fb0"/><stop offset="1" stop-color="#c02a6c"/></linearGradient></defs><rect x="25" y="78" width="42" height="24" rx="9" fill="url(#hc)"/><path d="M30 13a9 9 0 0 1 18 0v27c2-6 13-5 14 2 3-4 12-2 12 5v16c0 14-8 22-22 22H42c-9 0-14-4-18-11L9 54c-4-8 5-14 11-8l10 10z" fill="url(#hg)" stroke="#8a76d6" stroke-width="1.5"/></svg>
+  </section>
+
+  <section id="end">
+    <article id="paper">
+      <header><span id="yr"></span><label>이름 <input id="nm" maxlength="6" autocomplete="off" placeholder="아이 이름"></label></header>
+      <img id="pic" alt="아이가 크레용으로 그린 그림">
+      <div id="grid"></div>
+      <p id="teacher"></p>
+    </article>
+    <ul id="tricks"></ul>
+    <div class="btns">
+      <button id="next" class="pill" type="button"></button>
+      <button id="again" type="button">다른 방법 찾기</button>
+      <button id="share" type="button">일기 보내기</button>
+      <button id="save" type="button">이미지 저장</button>
+    </div>
+    <p id="note">이름과 결과는 링크 안에만 담겨요. 서버에 저장하지 않아요.</p>
+  </section>
+  <button id="mute" type="button" aria-pressed="false" aria-label="소리 끄기"></button>
+  <p id="toast" role="status"></p>
+</main>
+<script src="rules.js"></script>
+<script src="guide.js"></script>
+<script src="story.js"></script>
+<script src="title.js"></script>
+<script src="diary.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
